@@ -102,7 +102,7 @@
     "svelte": "5.56.10"
   },
   "devDependencies": {
-    "@capacitor/android": "8.5.0",
+    "@capacitor/android": "8.5.1",
     "@capacitor/cli": "8.5.0",
     "@playwright/test": "1.62.1",
     "@sveltejs/vite-plugin-svelte": "7.3.0",
