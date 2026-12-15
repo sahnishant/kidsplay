@@ -47,3 +47,7 @@ Page title, description and parent/privacy pages are included. No canonical URL 
 ## Live preview
 
 The first public preview was deployed and verified over HTTPS in [run 49335741946](https://github.com/sahnishant/kidsplay/actions/runs/49335741946), revision 0e0e903910b8c3cc3c6f4a5d6c321637b8732955. Play at https://sahnishant.github.io/kidsplay/.
+
+## Adult contribution-page-only publication
+
+For the separately authorized community page, the manual Pages workflow accepts `community_page_only=true`, `approved_sha` equal to the current main SHA, and `rights_and_privacy_approved=false`. This is not a full new release. It verifies that the live `release-revision.txt` equals the existing approved record, rebuilds that already-authorized runtime, and applies only the exact static parent-page link, contribution HTML, one-file packaging inclusion and browser test. It verifies the original runtime revision and separate `community-revision.txt` after deployment. The full-release approval path remains unchanged; no newer educational content is admitted by this mode. Both the original preview and overlay must pass browser checks. Do not use this mode if the original preview has been withdrawn or its rights approval revoked.

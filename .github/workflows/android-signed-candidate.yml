@@ -84,23 +84,36 @@ jobs:
           EXPECTED_CERT_SHA256: ${{ vars.ANDROID_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
-          test -n "$KEYSTORE_B64" && test -n "$KS_PASS" && test -n "$KEY_PASS" && test -n "$KEY_ALIAS"
-          [[ "$EXPECTED_CERT_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]
+          for name in KEYSTORE_B64 KS_PASS KEY_PASS KEY_ALIAS; do
+            if [ -z "${!name}" ]; then echo "::error::Missing signing environment value: $name"; exit 1; fi
+          done
+          if ! [[ "$EXPECTED_CERT_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]; then echo "::error::Invalid expected certificate digest format"; exit 1; fi
           umask 077
           KEYSTORE="$(mktemp "$RUNNER_TEMP/kidsplay-key.XXXXXX")"
           ALIGNED="$(mktemp "$RUNNER_TEMP/kidsplay-aligned.XXXXXX")"
           trap 'rm -f "$KEYSTORE" "$ALIGNED"' EXIT
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          echo "Decode protected keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE" || { echo "::error::Keystore decoding failed"; exit 1; }
+          test -s "$KEYSTORE" || { echo "::error::Decoded keystore is empty"; exit 1; }
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          TOOLS="$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-          test -x "$TOOLS/apksigner" && test -x "$TOOLS/zipalign"
+          TOOLS=""
+          while IFS= read -r candidate; do
+            if [ -x "$candidate/apksigner" ] && [ -x "$candidate/zipalign" ]; then TOOLS="$candidate"; break; fi
+          done < <(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -Vr)
+          test -n "$TOOLS" || { echo "::error::No installed build-tools directory contains both signing tools"; exit 1; }
+          echo "Using build-tools $(basename "$TOOLS")"
           mkdir -p signed-candidate
-          "$TOOLS/zipalign" -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$ALIGNED"
-          "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out signed-candidate/kidsplay-release.apk "$ALIGNED"
-          "$TOOLS/apksigner" verify --verbose --print-certs signed-candidate/kidsplay-release.apk > signed-candidate/signature.txt
-          actual="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' signed-candidate/signature.txt)"
-          test "${actual,,}" = "${EXPECTED_CERT_SHA256,,}"
-          "$TOOLS/zipalign" -c -P 16 4 signed-candidate/kidsplay-release.apk
+          echo "Align unsigned APK"
+          "$TOOLS/zipalign" -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$ALIGNED" || { echo "::error::Unsigned APK alignment failed"; exit 1; }
+          echo "Sign APK with configured persistent key"
+          "$TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out signed-candidate/kidsplay-release.apk "$ALIGNED" || { echo "::error::APK signing failed"; exit 1; }
+          echo "Verify signed APK"
+          "$TOOLS/apksigner" verify --verbose --print-certs signed-candidate/kidsplay-release.apk > signed-candidate/signature.txt || { echo "::error::APK signature verification failed"; exit 1; }
+          actual="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' signed-candidate/signature.txt | tr -d '\r')"
+          if ! [[ "$actual" =~ ^[a-fA-F0-9]{64}$ ]]; then echo "::error::Cannot read one SHA-256 signer digest"; exit 1; fi
+          if [ "${actual,,}" != "${EXPECTED_CERT_SHA256,,}" ]; then echo "::error::Signing certificate does not match the pinned certificate"; exit 1; fi
+          echo "Persistent signing certificate matched"
+          "$TOOLS/zipalign" -c -P 16 4 signed-candidate/kidsplay-release.apk || { echo "::error::Signed APK alignment verification failed"; exit 1; }
           (cd signed-candidate && sha256sum kidsplay-release.apk > SHA256SUMS)
           printf '%s\n' "$GITHUB_SHA" > signed-candidate/commit.txt
       - name: Upload signed candidate for physical acceptance (not public distribution)

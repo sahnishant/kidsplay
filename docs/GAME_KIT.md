@@ -35,3 +35,7 @@ node --test scripts/preview-activity.test.mjs
 ```
 
 Pass an optional recipe ID if a JSON file contains multiple recipes. You can copy an existing recipe into a separate scratch file, edit the prompt or selected canonical rows, and inspect the result using the same command. The tool prints formatter output, canonical answer IDs, knowledge references and eligible engines, and rejects invalid inputs. It does not write any source or generated files, register a game, or launch a child-facing player. This is an author-facing inspector, not the planned visual editor. Complete normal compilation, focused gameplay tests, review and rights clearance before proposing a production change. Generated knowledge sources may require the normal content compilation first.
+
+## Visual activity workshop (local authoring)
+
+Run `node scripts/activity-editor.mjs` and open http://127.0.0.1:4178/ on your computer. Select animal homes, animal young ones or plant parts, select matching or memory, choose 2–6 canonical entries, write an original prompt and inspect the compiled answer references. Download the draft JSON and use the existing contribution process for integration. The workshop binds only to loopback, requires no dependencies or API keys, writes no repo files, and is not included in the child-facing web build. This is a bounded visual recipe editor, not a new gameplay renderer. Run `node --test scripts/activity-editor.test.mjs scripts/preview-activity.test.mjs` for focused tests.
