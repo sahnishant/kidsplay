@@ -1,16 +1,10 @@
-## Child or contributor outcome
+## What changed and why?
+<!-- Link an issue if relevant. A short description is enough for small fixes. -->
 
-## Related issue / existing architecture reused
+## How did you check it?
+<!-- Commands/results, screenshots or review observations. Say what was not run. -->
 
-## Changes
+## Rights and safety (if applicable)
+<!-- Source/licence for new learning content, images or audio; no identifiable child data. For child-facing changes, note accessibility, offline impact and outstanding human/device checks. -->
 
-## Verification
-- [ ] Focused tests / content checks run (list commands and results)
-- [ ] Affected browser journeys run or explicitly not applicable
-- [ ] Human/editorial/device acceptance recorded separately if required
-
-## Rights, privacy and accessibility
-- [ ] Original or explicitly licensed contributions with provenance; no real child data
-- [ ] Child-facing accessibility and offline impact reviewed, or not applicable
-
-## Remaining limitations / unperformed checks
+<!-- Maintainers apply the existing required checks before merge. -->
