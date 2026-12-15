@@ -5,7 +5,7 @@ Welcome! You can improve a child's learning experience without knowing the whole
 ## Your first contribution
 
 1. [Play the web preview](https://sahnishant.github.io/kidsplay/) or explore the [learning catalogue](docs/LEARNING_CATALOGUE.md).
-2. Choose a [good first issue](https://github.com/sahnishant/kidsplay/contribute). Comment on it with your intended scope and wait for a maintainer to confirm there is no overlap before starting substantial work.
+2. Choose a [good first issue](https://github.com/sahnishant/kidsplay/contribute). Check for an active claim or PR. For a small unclaimed task, leave a short comment and start without waiting for permission; simple typo fixes can go straight to a PR. Discuss substantial work, new engines or overlapping changes with a maintainer first.
 3. For a code change, fork the repo, create a focused branch from current main, and run the commands below. For an educational review or design, you can contribute directly in the issue without installing anything.
 4. Open a PR (or submit the review/design in the issue) with your actual validation, limitations and rights/source information. Ask questions on the issue if stuck.
 
@@ -29,9 +29,9 @@ npm ci
 npm run dev
 ```
 
-For a code or content change, run the relevant focused checks first, then `npm run check`. For child-facing changes also run affected Playwright journeys. See [game tutorial](docs/GAME_TUTORIAL.md). For documentation-only changes, inspect rendered Markdown, links and examples; repository-required CI still applies. Report what was actually executed.
+For a code or content change, start with the relevant focused checks (see [game tutorial](docs/GAME_TUTORIAL.md)). For child-facing changes, run the affected browser journey where possible. `npm run check` is the full repository gate; maintainers and CI still enforce required verification before merge. If you cannot run the full suite locally, say so in the PR. Documentation-only contributions need a review of Markdown, links and examples. Report what was actually executed.
 
-For large changes or new engines, coordinate with an existing issue and current PRs. The internal #1/#174/#210 trackers are useful for maintainers but are not required reading for ordinary starter tasks. Reuse existing contracts rather than creating parallel systems.
+For large changes or new engines, coordinate with an existing issue and current PRs. If you are new to GitHub or get stuck, ask in the issue or [Discussions](https://github.com/sahnishant/kidsplay/discussions). A teacher can post a review, an artist a rights-cleared proposal, and a tester reproducible observations directly in an issue. The internal #1/#174/#210 trackers are useful for maintainers but are not required reading for ordinary starter tasks. Reuse existing contracts rather than creating parallel systems.
 
 ## Quality rules
 

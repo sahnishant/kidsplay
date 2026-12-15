@@ -2,48 +2,48 @@
 
 # KidsPlay — Learn through play
 
-**An open-source educational playground. Built for children, built together.**
+**Free foundational learning. Open-source software. Built together.**
 
-Every child deserves the opportunity to learn through play. KidsPlay combines games, stories, puzzles and interactive discovery with a lightweight, offline-first design. We welcome developers, teachers, artists, translators, researchers and families to help make foundational learning freely accessible.
+KidsPlay is an educational playground for children, with games, puzzles, stories and discovery. We are building for everyday phones, tablets and computers, including places with limited internet access.
 
-[**Play online**](https://sahnishant.github.io/kidsplay/) · [**Find your first contribution**](https://github.com/sahnishant/kidsplay/contribute) · [Releases](https://github.com/sahnishant/kidsplay/releases) · [For parents and teachers](docs/PARENTS_AND_TEACHERS.md)
+[**Play now (web preview)**](https://sahnishant.github.io/kidsplay/) · [**Make your first contribution**](https://github.com/sahnishant/kidsplay/contribute) · [**Join the discussion**](https://github.com/sahnishant/kidsplay/discussions) · [Releases](https://github.com/sahnishant/kidsplay/releases)
 
 [![MIT software licence](https://img.shields.io/badge/software-MIT-blue)](LICENSE_SCOPE.md) [![Release](https://img.shields.io/github/v/release/sahnishant/kidsplay?include_prereleases)](https://github.com/sahnishant/kidsplay/releases) [![Good first issues](https://img.shields.io/github/issues-search/sahnishant/kidsplay?query=is%3Aopen%20label%3A%22good%20first%20issue%22&label=good%20first%20issues)](https://github.com/sahnishant/kidsplay/contribute)
 
-## See KidsPlay in action
+## Play and explore
 
-<p><a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/home.png" alt="Actual KidsPlay home and Forest Explorer Trail" width="210"></a> <a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/first-play.webp" alt="Actual First Play gameplay" width="210"></a></p>
+<p align="center"><a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/home.png" alt="KidsPlay home and Forest Explorer Trail — actual browser capture" width="320"></a> <a href="https://sahnishant.github.io/kidsplay/"><img src="docs/screenshots/first-play.webp" alt="First Play — actual gameplay capture" width="320"></a></p>
 
-[Watch a real gameplay recording](docs/screenshots/first-play-demo.webm) · [Screenshot provenance](docs/SCREENSHOTS.md)
+[Watch a real gameplay recording](docs/screenshots/first-play-demo.webm) · [Capture details](docs/SCREENSHOTS.md)
 
-| Discover | Examples |
-| --- | --- |
-| First Play | Touch, listen, find, sort and match |
-| Adventure | Forest Explorer, guided missions and discovery |
-| Play | Counting, fractions, mazes, memory, tracing and puzzles |
-| Learn About | Earth, Lion and Fire Station topic exploration |
-| Stories and literacy | Narrated stories, vocabulary, phonics and word building |
+- **First Play:** touch, listen, find, sort and match.
+- **Adventure:** explore worlds and solve playful challenges.
+- **Play:** counting, fractions, memory, mazes, tracing and puzzles.
+- **Discover:** explore science, animals, places, stories, vocabulary and phonics.
 
-These are implemented experiences or pilots, not a claim of complete human review, curriculum coverage or release availability. See the [learning catalogue](docs/LEARNING_CATALOGUE.md). English is the current baseline; Hindi and Bengali picture-first pilots are development-only pending educator and device review.
+Our design priorities are offline-first play, accessible interactions, local progress, no behavioural ads or manipulative rewards, and no child-facing public messaging. English is the current baseline; Hindi and Bengali pilots are in development. See the [learning catalogue](docs/LEARNING_CATALOGUE.md) for what exists and what is still a pilot.
 
-## Join the community
+## Contribute — even if you don't code
 
-You do not need to be a programmer. Pick a small task, comment on the issue, and submit your contribution for review.
+Start with something small. Teachers, students (adult contributors), designers, translators, developers and testers are welcome. For small, unclaimed tasks you can get started immediately; for larger changes discuss the scope first.
 
-| If you enjoy… | Start here |
-| --- | --- |
-| Building games | [Create an animal-home activity](https://github.com/sahnishant/kidsplay/issues/332) · [Game Kit quickstart](docs/GAME_KIT.md) |
-| Teaching | [Review fractions](https://github.com/sahnishant/kidsplay/issues/333) · [Design clock play](https://github.com/sahnishant/kidsplay/issues/335) |
-| Art and storytelling | [Illustrate everyday objects](https://github.com/sahnishant/kidsplay/issues/339) · [Write a micro-story](https://github.com/sahnishant/kidsplay/issues/340) |
-| Languages | [Hindi](https://github.com/sahnishant/kidsplay/issues/341) · [Bengali](https://github.com/sahnishant/kidsplay/issues/342) |
-| Testing | [Offline web](https://github.com/sahnishant/kidsplay/issues/344) · [Android phone](https://github.com/sahnishant/kidsplay/issues/345) |
-| Accessibility | [Keyboard and motion](https://github.com/sahnishant/kidsplay/issues/331) · [Contrast](https://github.com/sahnishant/kidsplay/issues/346) |
+| Your interest | Try this first | Approx. time |
+| --- | --- | --- |
+| Coding | [Create an animal-home activity](https://github.com/sahnishant/kidsplay/issues/332) | 1–2 hours |
+| Teaching | [Review a fractions activity](https://github.com/sahnishant/kidsplay/issues/333) | 1 hour |
+| Illustration | [Draw three everyday objects](https://github.com/sahnishant/kidsplay/issues/339) | 2 hours |
+| Storytelling | [Write an interactive micro-story](https://github.com/sahnishant/kidsplay/issues/340) | 2 hours |
+| Languages | [Hindi](https://github.com/sahnishant/kidsplay/issues/341) / [Bengali](https://github.com/sahnishant/kidsplay/issues/342) | 1–2 hours |
+| Testing | [Test on an Android phone](https://github.com/sahnishant/kidsplay/issues/345) | 1 hour |
+| Accessibility | [Check keyboard and motion](https://github.com/sahnishant/kidsplay/issues/331) | See issue |
 
-[All beginner issues](https://github.com/sahnishant/kidsplay/contribute) · [How to contribute](CONTRIBUTING.md) · [Community discussions](https://github.com/sahnishant/kidsplay/discussions) · [Community and credits](docs/COMMUNITY.md) · [Roadmap](docs/OPEN_LEARNING_ROADMAP.md)
+[All beginner tasks](https://github.com/sahnishant/kidsplay/contribute) · [Start here / welcome](https://github.com/sahnishant/kidsplay/issues/350) · [Contribution guide](CONTRIBUTING.md)
 
-## Get started
+No installation is needed to suggest an original activity or submit educational feedback. Ask questions in [Discussions](https://github.com/sahnishant/kidsplay/discussions). If you cannot contribute right now, starring or sharing the repository helps others find it.
 
-Requirements: Git, Node.js 22 (as used in CI), npm.
+## Run locally
+
+Install Git and Node.js 22 (with npm), then:
 
 ```sh
 git clone https://github.com/sahnishant/kidsplay.git
@@ -52,57 +52,22 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. No paid API key is required for the core local development journey.
+Open the URL printed by Vite. No paid API key is required for core local development.
 
-```sh
-npm run check      # content validation, typecheck, build, bundle budget, behavior tests
-npm run build      # native-compatible production runtime
-npm run build:web  # installable browser distribution (offline cache candidate)
-npm run preview    # preview production build
-npx playwright install chromium
-npm run test:e2e   # browser journeys
-```
+[Create your first game](docs/GAME_TUTORIAL.md) · [Game Kit](docs/GAME_KIT.md) · [Testing and contribution checks](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md)
 
-Android is the primary packaged target using Capacitor. Follow [Android setup](docs/ANDROID.md) and [device acceptance](docs/ANDROID_BETA_ACCEPTANCE.md). Browser testing is not a substitute for physical device or child acceptance.
+## Install and what's next
 
-## Where we are going
+The [installable web preview](https://sahnishant.github.io/kidsplay/) is available through your browser's Install app / Add to Home Screen option where supported. Offline assets are prepared on the first online visit. Android debug builds are for evaluation; a signed public Android release is not yet available.
 
-**Now:** improve existing play, complete rights and release checks, welcome first contributions.
+**Now:** improve existing games and welcome contributors. **Next:** more original learning activities, reviewed regional languages and accessible modest-device play.
 
-**Next:** more reusable learning activities, reviewed regional languages, accessible discovery and modest-device testing.
+[Installation](docs/PUBLIC_RELEASE.md) · [Android development](docs/ANDROID.md) · [Roadmap](docs/OPEN_LEARNING_ROADMAP.md) · [Release status and limitations](docs/COMMUNITY_RELEASE_STATUS.md) · [Changelog](docs/RELEASE_CHANGELOG.md) · [For parents and teachers](docs/PARENTS_AND_TEACHERS.md)
 
-**Later:** easier activity authoring for educators, more curriculum companions, and community-led subject and language maintenance.
+## Licence, safety and contributors
 
-See the [public learning roadmap](docs/OPEN_LEARNING_ROADMAP.md). Optional structured goal programmes or diagnostics may be offered separately; purchasing them is not a condition of the open software or foundational learning mission.
+Original software is MIT-licensed within the [licence scope](LICENSE_SCOPE.md). Educational content, art, audio and third-party material have separate licences or unresolved rights; only expressly cleared content may be reused. Do not submit textbook copies or identifiable child data. KidsPlay is independent of curriculum publishers and examination bodies. Public preview availability is not full rights clearance, human/device acceptance or certification.
 
-## Install and release status
+[Child safety](docs/CHILD_SAFETY.md) · [Privacy](docs/PRIVACY.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Launch tracker](https://github.com/sahnishant/kidsplay/issues/307)
 
-The [public installable web preview](https://sahnishant.github.io/kidsplay/) is published. Use your browser's Install app / Add to Home Screen option where supported; offline assets are prepared on the first online visit. Android debug builds are for evaluation, not signed public releases. Full rights clearance and human/physical-device acceptance are separate.
-
-[Release evidence and exact revisions](docs/COMMUNITY_RELEASE_STATUS.md) · [Installation guide](docs/PUBLIC_RELEASE.md) · [Android setup](docs/ANDROID.md) · [Changelog](docs/RELEASE_CHANGELOG.md)
-
-## How learning works
-
-```text
-Canonical knowledge → profile/planner → formatter/question bank
-                    → reusable interaction engine → evaluator → local progress
-```
-
-Story, audio and semantic visuals sit above this pipeline; they do not own answer truth. Exploration and listening are valuable in their own right and are not treated as mastery evidence. The same concept can be encountered through many interactions rather than copied into separate fact banks.
-
-- **content/** — canonical knowledge, learnables, questions, profiles, source metadata, scenes and experience definitions
-- **src/** — Svelte UI, game engines, plain TypeScript evaluation and learning runtime
-- **scripts/** — compilation, validation, reporting and authoring
-- **public/** — bundled artwork and audio; see separate rights notices
-- **native/** — Android integration
-- **tests/** and **e2e/** — behavior and browser tests
-
-Read [architecture](docs/ARCHITECTURE.md), [asset provenance](docs/ASSET_SOURCES.md) and [learning graph](docs/CANONICAL_LEARNING_GRAPH_V2.md). Prefer reusable interactions over bespoke engines and avoid a second progress store, question bank, story graph or audio system.
-
-## Licence, safety and privacy
-
-Original software within the [MIT licence scope](LICENSE_SCOPE.md) is open source. Learning content, artwork, audio and third-party data have separate licences or unresolved rights. Only expressly cleared content may be reused under its applicable licence. Do not submit textbook copies or identifiable child data. KidsPlay is independent of curriculum publishers and examination bodies.
-
-Our design commitments include local-first progress, age-appropriate play, no behavioural advertising, no child-facing public messaging and no manipulative reward loops; these are not a compliance certification. [Child safety](docs/CHILD_SAFETY.md) · [Privacy](docs/PRIVACY.md) · [Security reporting](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md).
-
-Internal work remains governed by [#1](https://github.com/sahnishant/kidsplay/issues/1), [#174](https://github.com/sahnishant/kidsplay/issues/174) and [#210](https://github.com/sahnishant/kidsplay/issues/210). The [launch tracker #307](https://github.com/sahnishant/kidsplay/issues/307) records outstanding release and community gates.
+Thanks to everyone who helps make learning more accessible. See [contributors](https://github.com/sahnishant/kidsplay/graphs/contributors) and [community credits](docs/COMMUNITY.md), including how non-code contributors can be recognised with consent.
