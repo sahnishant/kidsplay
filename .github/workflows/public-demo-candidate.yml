@@ -21,6 +21,7 @@ on:
       - 'scripts/file-rights-inventory.mjs'
       - 'scripts/distribution-rights-inventory.mjs'
       - 'scripts/preview-activity*.mjs'
+      - 'scripts/activity-editor*'
       - 'src/experience/firstPlayHindi.ts'
       - 'src/ui/FirstPlayViewport.svelte'
       - 'e2e/hindi-first-play*.spec.ts'
@@ -42,7 +43,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify contributor recipe inspector
-        run: node --test scripts/preview-activity.test.mjs
+        run: node --test scripts/preview-activity.test.mjs scripts/activity-editor.test.mjs
       - name: Install dependencies
         run: |
           npm ci --no-audit --no-fund
