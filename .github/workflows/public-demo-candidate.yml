@@ -82,6 +82,8 @@ jobs:
             sleep 10
           done
 
+      - name: Verify visual activity workshop browser journey
+        run: node scripts/activity-editor.browser.mjs
       - name: Build web candidate
         run: npm run build:web
       - name: Verify representative child journey

@@ -14,6 +14,11 @@ on:
         required: true
         type: boolean
         default: false
+      community_page_only:
+        description: Owner approves ONLY adult contribution-page overlay on the already-authorized live preview
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,9 +26,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (inputs.rights_and_privacy_approved == true && inputs.approved_sha == github.sha))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (inputs.approved_sha == github.sha && ((inputs.rights_and_privacy_approved == true && inputs.community_page_only != true) || (inputs.community_page_only == true && inputs.rights_and_privacy_approved != true))))
     outputs:
       revision: ${{ steps.approval.outputs.revision }}
+      community_revision: ${{ steps.approval.outputs.community_revision }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -38,6 +44,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           MANUAL_SHA: ${{ inputs.approved_sha }}
+          COMMUNITY_ONLY: ${{ inputs.community_page_only }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = push ]; then
@@ -51,6 +58,15 @@ jobs:
                 *) echo "Unapproved launch-control change: $file" >&2; exit 1;;
               esac
             done
+          elif [ "$COMMUNITY_ONLY" = true ]; then
+            test "$MANUAL_SHA" = "$GITHUB_SHA"
+            # Keep the already-published learning runtime; this mode does not approve newer content.
+            REVISION="$(node -e 'const r=require("./.github/pages-release.json"); if(r.schemaVersion!==1 || r.ownerAuthorized!==true || r.scope!=="existing-runtime-public-preview" || !/^[a-f0-9]{40}$/.test(r.approvedSha)) process.exit(1); console.log(r.approvedSha)')"
+            LIVE="$(curl --fail --silent --show-error --max-time 30 https://sahnishant.github.io/kidsplay/release-revision.txt)"
+            test "$LIVE" = "$REVISION"
+            mkdir -p "$RUNNER_TEMP/community-overlay"
+            cp web/parents.html web/contribute.html scripts/prepare-web-distribution.mjs e2e/web-install.spec.ts "$RUNNER_TEMP/community-overlay/"
+            echo "community_revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           else
             REVISION="$MANUAL_SHA"
             test "$REVISION" = "$GITHUB_SHA"
@@ -105,6 +121,34 @@ jobs:
             echo 'Unexpected restricted source/document/key file in public build' >&2
             exit 1
           fi
+      - name: Apply only reviewed adult contribution-page overlay
+        if: steps.approval.outputs.community_revision != ''
+        env:
+          COMMUNITY_REVISION: ${{ steps.approval.outputs.community_revision }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const overlay = name => readFileSync(join(process.env.RUNNER_TEMP, 'community-overlay', name), 'utf8');
+          const oldPrep = readFileSync('scripts/prepare-web-distribution.mjs', 'utf8');
+          const expectedPrep = oldPrep.replace("['install.js', 'parents.html', 'adult.css', '_headers']", "['install.js', 'parents.html', 'contribute.html', 'adult.css', '_headers']");
+          assert.notEqual(expectedPrep, oldPrep);
+          assert.equal(overlay('prepare-web-distribution.mjs'), expectedPrep);
+          const oldParents = readFileSync('web/parents.html', 'utf8');
+          const expectedParents = oldParents.replace('Source code and adult contribution guide</a>', 'Source code</a> · <a href="./contribute.html">Help build KidsPlay (adults)</a>');
+          assert.notEqual(expectedParents, oldParents);
+          assert.equal(overlay('parents.html'), expectedParents);
+          const contribute = overlay('contribute.html');
+          assert.match(contribute, /<h1>Help build KidsPlay<\/h1>/);
+          assert.doesNotMatch(contribute, /<(?:script|form|iframe|img|video|audio)\b|\bon\w+\s*=|javascript:/i);
+          writeFileSync('scripts/prepare-web-distribution.mjs', expectedPrep);
+          writeFileSync('web/parents.html', expectedParents);
+          writeFileSync('web/contribute.html', contribute);
+          writeFileSync('e2e/web-install.spec.ts', overlay('web-install.spec.ts'));
+          writeFileSync('dist/community-revision.txt', process.env.COMMUNITY_REVISION+'\n');
+          NODE
       - name: Prepare approved browser distribution and test root/subpath
         run: |
           set -euo pipefail
@@ -136,6 +180,7 @@ jobs:
         env:
           SITE: ${{ steps.deployment.outputs.page_url }}
           REVISION: ${{ needs.build.outputs.revision }}
+          COMMUNITY_REVISION: ${{ needs.build.outputs.community_revision }}
         run: |
           set -euo pipefail
           node --input-type=module <<'NODE'
@@ -151,6 +196,11 @@ jobs:
                 return result.text();
               };
               assert.equal((await read('release-revision.txt')).trim(), process.env.REVISION);
+              if (process.env.COMMUNITY_REVISION) {
+                assert.equal((await read('community-revision.txt')).trim(), process.env.COMMUNITY_REVISION);
+                assert.ok((await read('contribute.html')).includes('Help build KidsPlay'));
+                assert.ok((await read('parents.html')).includes('./contribute.html'));
+              }
               const html = await read('');
               const script = html.match(/<script[^>]*src=["']([^"']+\.js)["']/i)?.[1];
               assert.ok(script, 'Missing application entry script');
