@@ -6,5 +6,13 @@
     "entryIds": ["dog-kennel", "rabbit-burrow"],
     "difficulty": 1,
     "prompt": "Help Dheu take the dog and rabbit to the correct homes."
+  },
+  {
+    "id": "animals.homes.match.story-pair.generated.002",
+    "sourceRef": "knowledge.animals.homes.001",
+    "engine": "drag_to_target@1",
+    "entryIds": ["horse-stable", "cow-shed"],
+    "difficulty": 1,
+    "prompt": "Help Dheu guide the horse and cow to their homes."
   }
 ]

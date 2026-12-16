@@ -15,4 +15,20 @@ assert.deepEqual(question.solution.assignments, {
   'rabbit-burrow:subject': 'rabbit-burrow:object'
 });
 assert.ok(read('content/packs/free-animals.json').questionRefs.includes(id));
-console.log('PASS: tutorial recipe, compiled answers and free pack reference agree.');
+
+// The follow-up pair is a separate recipe over existing canonical rows.
+const secondId = 'animals.homes.match.story-pair.generated.002';
+const secondRecipe = read('content/recipes/animal-home-story-activities.json').find(row => row.id === secondId);
+assert.ok(secondRecipe, 'second animal-homes story pair is missing');
+assert.equal(secondRecipe.sourceRef, 'knowledge.animals.homes.001');
+assert.equal(secondRecipe.engine, 'drag_to_target@1');
+assert.deepEqual(secondRecipe.entryIds, ['horse-stable', 'cow-shed']);
+const secondQuestion = read('content/questions/__generated-from-knowledge.json').find(row => row.id === secondId);
+assert.ok(secondQuestion, 'second story pair was not compiled');
+assert.equal(secondQuestion.interaction.type, 'drag_to_target');
+assert.deepEqual(secondQuestion.solution.assignments, {
+  'horse-stable:subject': 'horse-stable:object',
+  'cow-shed:subject': 'cow-shed:object'
+});
+assert.ok(read('content/packs/free-animals.json').questionRefs.includes(secondId));
+console.log('PASS: animal-homes story pairs, compiled answers and free pack references agree.');
