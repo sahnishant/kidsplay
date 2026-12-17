@@ -59,6 +59,26 @@
     memory.set(`${active.owner}:${active.id}`, { workspace: structuredClone(workspace), token: active.token });
     notice = storageNotice(result.status);
   }
+  function trapDialogFocus(event: KeyboardEvent): void {
+    if (event.key !== 'Tab' || !dialog) return;
+    const focusable = [...dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter((element) => element.getClientRects().length > 0 && !element.closest('[inert]'));
+    if (!focusable.length) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
   function close(): void { requestAppBack(() => selected = null); }
 </script>
 
@@ -75,7 +95,7 @@
     </div>
     {#if selected}
       {@const active = selected}
-      <dialog bind:this={dialog} class="studio-window" aria-label={getLearningStudioActivity(active.id).childTitle} oncancel={(event) => { event.preventDefault(); close(); }}>
+      <dialog bind:this={dialog} class="studio-window" aria-modal="true" aria-label={getLearningStudioActivity(active.id).childTitle} onkeydown={trapDialogFocus} oncancel={(event) => { event.preventDefault(); close(); }}>
         {#if notice}<p class="studio-save-notice" role="status">{notice}</p>{/if}
         <div class="studio-window__content">
           {#key `${active.owner}:${active.id}`}
